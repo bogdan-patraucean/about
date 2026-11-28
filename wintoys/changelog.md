@@ -1,6 +1,50 @@
 # Wintoys changelog
 
+> ### **3.0.250.0** • Nov 28, 2026 (in certification)
+
+#### What's new
+
+- added **_Initial section state_** application setting under the Settings page to choose whether sections are expanded or collapsed by default when first landing on a page
+- added **_Legacy sign-in options_** option under _Tweaks > Superuser_ (available on both Windows 10 & 11) - it restores the sign-in checkbox in User Accounts (netplwiz) so you can configure automatic sign-in without having to enter the password every time
+- added support for the **Chinese** language (thanks to Hongzhen Dong)
+- application startup animations are now smoother:
+    - the blank window splash screen duration is now reduced at a minimum (unnoticeable)
+    - options now appear as soon as the main window opens; the app no longer determines which options to show (based on hardware, Windows version and so on) while the page animates in - this was causing interruptions for insert animations
+    - every page now supports a drill in navigation transition when set as landing page
+- added descriptive logging in EventViewer for when the network statistics can't be loaded because some services might not be running in Windows
+- removed Diagnostic Policy Service from the list of optional services as it is used by Windows to track [the network usage](https://www.elevenforum.com/t/view-network-data-usage-by-apps-stats-in-windows-11.16372/), data neccessary for the network statistics displayed in Windows and in the application
+- added warning about services from a multiselection that will be skipped due to lack of permissions, instead of showing the same unhandled failure for each of them
+- the system drive is no longer loaded based on the letter but based on the system directory
+- changed severity of infobars for the storage cleaner and for file explorer history dialog from _Informational_ to _Warning_
+
+#### Bug fixes
+
+- fix for an issue where the VBS option state would not be correctly displayed if only Memory Integrity would be enabled
+- fix for an issue where changing the VBS option would display the message _"This setting is managed by your administrator"_ in Windows Security even when no policies are used to configure the setting
+- fix for an issue where restarting the system when having pending settings won't work because other users might be logged in
+- potential fix for an issue where some executables the application relies on like `powercfg` or `bcdedit` would not launch on some systems for unknown reasons
+- fix for an issue where the check for updates button indicator would not be correctly displayed when there are new system updates
+- handled an exception where security solutions like Smart App Control could block the uninstaller from being executed
+- handled multiple exception scenarios when uninstalling an app
+- handled multiple exception scenarios when changing services, including a refactoring to reuse the logic
+- handled an exception where trying to register the ScheduledDefrag scheduled task using the XML file from the assets folder would fail because the file could not be found for unknown reasons
+- handled multiple unhandled Group Policy files corruption exceptions
+- handled multiple exceptions when trying to read the internet connection status on debloated systems
+- handled multiple exceptions where the store components might be missing or corrupt
+- handled an exception where the system updates settings might be misconfigured on debloated systems
+- handled some exception when loading modern applications
+- handled an exception when setting the _Shortcut arrow_ option
+- handled an exception when setting the _Classic context menu_ option
+- handled an exception when setting _Notifications on the lockscreen_ option
+- handled some exceptions when setting the DMA option
+- handled an exception when checking for Windows Hello status if dependencies are missing or corrupt
+
+<br>
+
+
 > ### **3.0.22.0** • Nov 18, 2026
+
+#### Bug fixes
 
 - fix for an issue where a policy sync would not work the first ~10 minutes after boot on some systems; the settings are now directly saved in the GPO database and the registry, leaving the sync asyncronous for when the system is prepared to execute it
 - added compatibility for the _Classic context menu_ option with [the new Windows context menu](https://blogs.windows.com/windows-insider/2026/08/17/improving-file-explorer-context-menu-faster-simpler-and-more-customizable/)
@@ -8,6 +52,8 @@
 <br>
 
 > ### **3.0.15.0** • Nov 16, 2026
+
+#### Bug fixes
 
 - potential fix for an issue where a policy sync would not work the first ~10 minutes after boot on some systems
 - fix for an issue where dates on the home page (video card driver date, Windows installation date, etc.) could not be correctly displayed for the Hijri calendar
@@ -19,6 +65,8 @@
 <br>
 
 > ### **3.0.10.0** (major update++) • Nov 8, 2026
+
+#### What's new
 
 Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) about it's story, with more insights, screenshots and GIFs to illustrate the most important changes. I highly recommend you read that first, I promise it's worth it! 🎉
 
@@ -102,7 +150,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - changed the icons for Camera on/off indicator option and Camera on the lock screen option to a web cam
 - changed the UI separator/devider color
 
-### Bug fixes
+#### Bug fixes
 
 - fix for an issue where the _Restore_ button would be enabled because it would check options that are not available on that system
 - potential fix for an issue that would prevent launching other utilities like `bcdedit` or `powercfg`
@@ -135,7 +183,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - handled exception while loading initial DMA status when the json file is corrupt
 - handled an exception when reading the video card usage values
 
-### Technical
+#### Technical
 
 - rewritten all user controls to templated controls for improved performance (home page cards, the settings card, etc)
 - upgraded to Windows App SDK 2.6.5
@@ -159,12 +207,14 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
   
 > ### **2.6.69.0** (Quality of life improvements update) • July 25, 2026
 
+#### What's new
+
 - added the option to enable or disable the recommended section under _Tweaks > Start menu_ for all Windows 11 editions
 - added the option to to enable or disable recent items tracking (opened documents, projects, etc) so that they can appear in File Explorer or Jump Lists under _Tweaks > Start menu_ for both Windows 10 and 11; Windows 11 25H2 combines this option with another one called _Show recommended files in Start, recent files in File Explorer, and items in Jump Lists_ to create friction for users who'd like to keep the recommended section clean while preserving the history of recent items, you either keep both on or both off at the same time; with the addition of this option you can now remove the section completely while keeping your recents
 - added _Device metadata_ option under _Health_, to prevent devices from installing apps without consent like the[ recent LG Monitor Installer App case](https://www.youtube.com/watch?v=Q9uefFYe6bM) documented by GamerNexus
 - added an option to include installed applications cache and a warning about its side effects when clearing the Microsoft Store cache accessible from _Health > Cleanup_; previously the installed apps were included by default with no warning
 - the welcome experience now supports keyboard navigation
-- #### rewritten the _Services_ page to improve performance:
+- ##### rewritten the _Services_ page to improve performance:
     - the rewrite reduces the memory usage of the services page with ~**30%**, while also preparing for a long-term effort of making the app **AOT compatible** (replaced the WMI notification mechanism that was used to listen for service changes with a native API and will continue to replace bits and pieces where WMI is used, hopefully removing it completly since the library will not be AOT compatible any time soon, maybe never)
     - a few notable changes that were done alongside the rewrite:
         - the monitor mechanism used for when services change now supports the scenario when a new service is added or removed while responding to changes almost instantly - this means you see changes that the OS or other apps are doing to the services in real time, automatically (a feature that the services.msc or Task Manager is missing)
@@ -176,7 +226,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
         - fix for an issue where certain context menu items (start, stop, etc.) would not update their enabled/disabled state correctly after a service change
         - fix for an issue where the service restart context menu option won't restart the services in some cases
 
-- #### rewritten the _Apps_ page to improve performance:
+- ##### rewritten the _Apps_ page to improve performance:
     - the rewrite reduces the memory usage of the applications page with ~**20%**
     - a few notable changes that were done alongside the rewrite:
         - rewritten the app card control from scratch to make the page feel snappier and use less memory (~20% less memory)
@@ -186,7 +236,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
         - apps that don't have a display name will now be included in the list with `Missing name` as the display value
         - fix for an issue where certain app uninstalls won't trigger a change in the list of apps after being uninstalled
        
-- #### rewritten the _Startup entries_ page to improve performance:
+- ##### rewritten the _Startup entries_ page to improve performance:
     - the rewrite reduces the memory usage of the startup entries page with ~**10%**
     - a few notable changes that were done alongside the rewrite:
         - rewritten the startup entry card control from scratch to make the page feel snappier and use less memory (~10% less memory)
@@ -201,7 +251,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - added a warning for when `IntegratedServicesRegionPolicySet.json` file is corrupt on some devices due to manual changes or debloater changes
 - included _Microsoft Compatibility Appraiser Exp_ scheduled task when disabling telemetry
 
-### Bug fixes
+#### Bug fixes
 
 - fix for an issue where newly added system settings via updates won't be restored to their initial values accordingly
 - fix for an issue where modifiying a setting in Windows that would require a restart, then restarting without opening the application, would display the _Action required_ button when opening the app after the restart, even though the setting was already in effect because of the restart
@@ -230,7 +280,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
     - handled an access denied exception preventing changes to certain registry keys because of antivirus protection; a descriptive warning will now be displayed
     - handled an exception when loading certain scheduled tasks
 
-### Technical
+#### Technical
 
 - added [a guide](https://bogdan-patraucean.github.io/about/wintoys/offline) for offline unattended installation - a script that doesn't require the Microsoft Store component or services to be installed (it's for technical users)
 - upgraded to Windows App SDK 2.3.1
@@ -253,6 +303,8 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 <br>
 
 > ### **v2.4.6.0** (25H2 ready update) • Oct 4, 2025
+
+#### What's new
 
 - bumped minimum supported application version from 19041.0 to 19044.1706 (this will make sure the OS contains the update that allows the application to run elevated, as 1706 servicing update is required and [MSIX does not yet cover this scenario](https://github.com/microsoft/WindowsAppSDK/issues/5730), (Windows 10 will still be supported despite the fact that official suport is ending this month)
 - improved welcome screen _end presentation_ flow UX (the button will now be easier to spot)
@@ -331,7 +383,6 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
   
 > ### **v2.0.91.0** • Jun 17, 2025
 
-
 - improved security of the feedback process
 - updated libraries
 - fixed an issue where Alt + Tab might make the app freeze
@@ -343,6 +394,8 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 <br>
   
 > ### **v2.0.81.0** (major update) • Mar 31, 2025
+
+#### What's new
 
 - designed a new **logo**, with colors dinamically adapting to your theme (light or dark); you might have to rebuild the icon's cache for the icon to update everywhere in the system - you can use Wintoys for this: Health section > Icons cache
 - revamped the welcome experience (it's now fullscreen and includes a shortcut for system restore)
@@ -384,7 +437,6 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - a native restart API will now be used to restart Windows when a restart is required to apply some settings
 - the _Ultimate performance power plan_ option will now be disabled on unsupported devices
 - removed _Watermark_ option under Tweaks > Desktop due to Microsoft making it impossible to safely remove it in recent versions of Insider Preview
-
 
 #### Stabilization and bug fixes
 
