@@ -2,7 +2,7 @@
 
 > ### **3.0.250.0** • Nov 28, 2026 (in certification)
 
-#### What's new
+#### New features, changes and improvements
 
 - added **_Initial section state_** application setting under the Settings page to choose whether sections are expanded or collapsed by default when first landing on a page
 - added **_Legacy sign-in options_** option under _Tweaks > Superuser_ (available on both Windows 10 & 11) - it restores the sign-in checkbox in User Accounts (netplwiz) so you can configure automatic sign-in without having to enter the password every time
@@ -66,7 +66,7 @@
 
 > ### **3.0.10.0** (major update++) • Nov 8, 2026
 
-#### What's new
+#### New features, changes and improvements
 
 Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) about it's story, with more insights, screenshots and GIFs to illustrate the most important changes. I highly recommend you read that first, I promise it's worth it! 🎉
 
@@ -112,7 +112,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
     - hovering over the Windows version will now display 26H1 or 26H2 depending on the build number
 - the _Performance_ page has been renamed to _Optimizations_ to better reflect what the page represents
 - the _Applications_ page has been renamed to _Uninstaller_ to better reflect what the page represents, alongside with an icon change
-- added support for the _Ukrainean_ language and updated all translations (thanks to @RikuZume)
+- added support for the **Ukrainean** language and updated all translations (thanks to RikuZume)
 - improvements to the storage cleaner tool:
   - added complete information about the C: drive at the top (used space, total space, progress bar) 
   - tweaked the UI for the selection information to be consistent with the rest of the application
@@ -199,7 +199,12 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 > ### **2.6.71.0** • Aug 22, 2026
 
+#### New features, changes and improvements
+
 - availability to download the MSIX application package via `winget download` command; (requires an organization account)
+
+#### Bug fixes
+
 - fix for a crash due to Windows Event Log service access being restricted - a descriptive error message will now appear instead
 - fix for an issue where loading apps, services or startup entries would remain in an infinite loading loop if any error occurred during the load operation
 
@@ -207,7 +212,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
   
 > ### **2.6.69.0** (Quality of life improvements update) • July 25, 2026
 
-#### What's new
+#### New features, changes and improvements
 
 - added the option to enable or disable the recommended section under _Tweaks > Start menu_ for all Windows 11 editions
 - added the option to to enable or disable recent items tracking (opened documents, projects, etc) so that they can appear in File Explorer or Jump Lists under _Tweaks > Start menu_ for both Windows 10 and 11; Windows 11 25H2 combines this option with another one called _Show recommended files in Start, recent files in File Explorer, and items in Jump Lists_ to create friction for users who'd like to keep the recommended section clean while preserving the history of recent items, you either keep both on or both off at the same time; with the addition of this option you can now remove the section completely while keeping your recents
@@ -294,17 +299,22 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 > ### **2.4.12.0** • Oct 5, 2025
 
-* added app execution alias, now the app can be launched from the command line (the execution alias is also used to create the app shortcut on desktop), all you need to do is open the Terminal, or the old command prompt, type `wintoys` and press enter
-* fixed an issue where apps won't load due to old MSI installers adding unhandled value types in the registry
-* fixed an issue that would cause an exception when the device setup region is missing from the registry
-* fixed an issue where checking for a service's active dependents when trying to stop it would fail due to localization resources not being found
-* fixed an issue where the UCPD option would not load because the ucpd service does not exist
+#### New features, changes and improvements
+
+- added app execution alias, now the app can be launched from the command line (the execution alias is also used to create the app shortcut on desktop), all you need to do is open the Terminal, or the old command prompt, type `wintoys` and press enter
+
+#### Bug fixes
+  
+- fixed an issue where apps won't load due to old MSI installers adding unhandled value types in the registry
+- fixed an issue that would cause an exception when the device setup region is missing from the registry
+- fixed an issue where checking for a service's active dependents when trying to stop it would fail due to localization resources not being found
+- fixed an issue where the UCPD option would not load because the ucpd service does not exist
 
 <br>
 
 > ### **v2.4.6.0** (25H2 ready update) • Oct 4, 2025
 
-#### What's new
+#### New features, changes and improvements
 
 - bumped minimum supported application version from 19041.0 to 19044.1706 (this will make sure the OS contains the update that allows the application to run elevated, as 1706 servicing update is required and [MSIX does not yet cover this scenario](https://github.com/microsoft/WindowsAppSDK/issues/5730), (Windows 10 will still be supported despite the fact that official suport is ending this month)
 - improved welcome screen _end presentation_ flow UX (the button will now be easier to spot)
@@ -383,19 +393,27 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
   
 > ### **v2.0.91.0** • Jun 17, 2025
 
-- improved security of the feedback process
-- updated libraries
+#### New features, changes and improvements
+
+- updated translations
+
+#### Bug fixes
+
 - fixed an issue where Alt + Tab might make the app freeze
 - fixed an unhandled exception when the store context might not be available on the device
 - fixed an issue where a removed profile option would break the compatibility scanning
+
+#### Technical
+
+- improved security of the feedback process
+- updated libraries
 - upgraded .sln to .slnx
-- updated translations
 
 <br>
   
 > ### **v2.0.81.0** (major update) • Mar 31, 2025
 
-#### What's new
+#### New features, changes and improvements
 
 - designed a new **logo**, with colors dinamically adapting to your theme (light or dark); you might have to rebuild the icon's cache for the icon to update everywhere in the system - you can use Wintoys for this: Health section > Icons cache
 - revamped the welcome experience (it's now fullscreen and includes a shortcut for system restore)
@@ -438,7 +456,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - the _Ultimate performance power plan_ option will now be disabled on unsupported devices
 - removed _Watermark_ option under Tweaks > Desktop due to Microsoft making it impossible to safely remove it in recent versions of Insider Preview
 
-#### Stabilization and bug fixes
+#### Bug fixes
 
 - fixed an issue where the window size was going out of bounds of the screen on smaller resolutions
 - fixed a library issue when loading scheduled tasks (noisy scheduled tasks that require a password to be disabled will be ignored due to security reason)
@@ -467,37 +485,46 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 > ### **v1.3.15.0** • Apr 29, 2024
 
+#### Bug fixes
 
-* fixed an issue when stopping SYSTEM account owned scheduled tasks (SYSTEM tasks are now skipped)
-* fixed an issue when loading corrupted scheduled tasks
-* fixed an issue while closing the app
+- fixed an issue when stopping SYSTEM account owned scheduled tasks (SYSTEM tasks are now skipped)
+- fixed an issue when loading corrupted scheduled tasks
+- fixed an issue while closing the app
 
 <br>
 
 > ### **v1.3.12.0** • Apr 27, 2024
 
+#### New features, changes and improvements
 
-* a service start mode can now be changed even if the service is stopped
-* fixed an issue where the Junk Cleaner would not open again after being closed
-* fixed an issue when loading the Store apps
+- a service start mode can now be changed even if the service is stopped
+
+#### Bug fixes
+
+- fixed an issue where the Junk Cleaner would not open again after being closed
+- fixed an issue when loading the Store apps
 
 <br>
 
 > ### **v1.3.8.0** • Apr 25, 2024
 
+#### New features, changes and improvements
 
-* added startup entrance animation for the Home page
-* updated some translations and added a missing one
-* fixed services not updating correctly after internal or external changes
-* fixed not being able to delete a manually added startup app
-* fixed a crash caused by double clicking on a dialog button that would sometimes result in trying to open the same dialog twice
-* fixed an issue where restoring the window after opening the app maximized would place it into a weird position
-* stabilization
+- added startup entrance animation for the Home page
+- updated some translations and added a missing one
+
+#### Bug fixes
+
+- fixed services not updating correctly after internal or external changes
+- fixed not being able to delete a manually added startup app
+- fixed a crash caused by double clicking on a dialog button that would sometimes result in trying to open the same dialog twice
+- fixed an issue where restoring the window after opening the app maximized would place it into a weird position
 
 <br>
 
 > ### **v1.3.0.0** (anniversary update) • Apr 18, 2024
 
+#### New features, changes and improvements
 
 - added **Memory diagnostic** feature under Health page
 - added **Sleeping pill** feature under  Health page
@@ -518,7 +545,8 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - when an app or a service is changing, now the context menu will not be displayed since the options are disabled
 - changed the service context menu so that when it can't be stopped, the start mode is disabled
 
-#### Stabilization and bug fixes
+#### Bug fixes
+
 - fixed an issue where closing the app would throw an exception (the most occuring exception)
 - handled startup crash when certain date information was unavailable on Umm Al-Qura calendars
 - fixed an issue where extracting spotlight images to a deleted destintion folder would not work
@@ -543,31 +571,39 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 > ### **v1.2.35.0** • Dec 2, 2023
 
+#### Bug fixes
 
 - fixed regression of Health page crashing on some systems with exotic date time formats
 - fixed dialogs border color when changing OS theme
 - fixed multiple win32 app uninstall errors
 - fixed null reference exception for license channel
 - fixed error when registry key access is denied while loading apps
+
+#### Technical
+
 - updated to cswin32 0.3.49
-- stabilization
 
 <br>
 
 > ### **v1.2.25.0** • Nov 30, 2023
 
+#### New features, changes and improvements
+
+- updated privacy policy and copyright range
+- updated some translations
+
+#### Bug fixes
 
 - handled error for volume licenses
-- updated privacy policy and copyright range
 - fixed registry GetNumber method when passing an invalid number as string
-- updated some translations
 
 <br>
 
 > ### **v1.2.22.0** • Nov 27, 2023
 
+#### New features, changes and improvements
 
-- added the top requested feature: localization infrastructure and the following languages
+- added the top requested feature, localization infrastructure and the following languages:
      - Romanian
      - French
      - Turkish
@@ -607,24 +643,26 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
  - removed WMI dependency for Restart graphics driver option
  - replaced performance counters for network traffic speed
  - replaced performance counters with PerfLib to query the GPU usage
- - issues and bugs:
+
+#### Bug fixes
  
-      - fixed an issue where turning off _Lockscreen fun facts, tips and tricks_ would disable the wallpapers slideshow
-      - fixed an issue where remaining orphan apps registry keys would not be removed when trying to uninstall them
-      - fixed an issue where expanding the Cleanup section would render the transition with lag
-      - fixed an issue where TaskScheduler would throw an error on create folder
-      - fixed an issue that would throw an error on some configurations when getting the active power plan
-      - fixed an issue that will sometimes not activate the app window when minimized while closing or rebooting your device
-      - fixed an issue where the Shortcut Arrow option would not apply due to a race condition
-      - fixed an issue where the network statistics would no longer be available while using some VPNs like ExpressVPN
-      - fixed an issue where the GPU usage was displayed correctly only for 3D engine tasks
-      - fixed an issue showing the wrong GPU on multimonitor setups
-      - fixed an issue where the GPU name is not displayed on a VM
+- fixed an issue where turning off _Lockscreen fun facts, tips and tricks_ would disable the wallpapers slideshow
+- fixed an issue where remaining orphan apps registry keys would not be removed when trying to uninstall them
+- fixed an issue where expanding the Cleanup section would render the transition with lag
+- fixed an issue where TaskScheduler would throw an error on create folder
+- fixed an issue that would throw an error on some configurations when getting the active power plan
+- fixed an issue that will sometimes not activate the app window when minimized while closing or rebooting your device
+- fixed an issue where the Shortcut Arrow option would not apply due to a race condition
+- fixed an issue where the network statistics would no longer be available while using some VPNs like ExpressVPN
+- fixed an issue where the GPU usage was displayed correctly only for 3D engine tasks
+- fixed an issue showing the wrong GPU on multimonitor setups
+- fixed an issue where the GPU name is not displayed on a VM
 
 <br>
 
 > ### **v1.1.65.0** • Jul 23, 2023
 
+#### Bug fixes
 
 - fixed Health page crashing on some systems with "exotic" date time formats
   
@@ -632,10 +670,14 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 > ### **v1.1.58.0** • Jul 20, 2023
 
+#### New features, changes and improvements
 
-- handled WMI unavailability (a reason for some of the startup crashes)
 - improved spacing across the app
 - clicking Properties on a startup app will now open the Properties dialog much faster
+
+#### Bug fixes
+
+- handled WMI unavailability (a reason for some of the startup crashes)
 - fixed benchmark not loading all scores
     
 <br>
@@ -643,54 +685,70 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 > ### **v1.1.55.0** • Jul 7, 2023
 
+#### New features, changes and improvements
 
-  - Windows Repair
+- Windows Repair
+    - changed how results are displayed: a complete list of logs will be displayed instead of a summary, accessible via a button
+    - added the percentage on top of the progress bar
+    - fixed not enabling Scan and Repair buttons in some cases where internet was reported as disconnected
+- improved hibernation percent file size format validations
 
-     - changed how results are displayed: a complete list of logs will be displayed instead of a summary, accessible via a button
-     - added the percentage on top of the progress bar
-     - fixed not enabling Scan and Repair buttons in some cases where internet was reported as disconnected
+#### Bug fixes
 
-  - fixed enabling defragmentation when task folder does not exist
-  - improved hibernation percent file size format validations
-  - replaced powercfg with win32 apis to avoid issues for different languages
-  - logging to EventViewer when the service is not available will no longer crash or display an error
-  - other stability improvements
+- fixed enabling defragmentation when task folder does not exist
+- replaced powercfg with win32 apis to avoid issues for different languages
+- logging to EventViewer when the service is not available will no longer crash or display an error
+- other stability improvements
     
 <br>
 
 > ### **v1.1.38.0** • Jun 22, 2023
 
+#### New features, changes and improvements
+
+- added warning for when a startup app that's an antivirus can't be disabled
+
+#### Bug fixes
 
 - fixed app no longer being displayed when reopened after closing it while minimized
 - fixed tools like Windows Repair not working due to the OS encoding not being found
 - fixed not being able to toggle some startup apps found in the Startup folder
 - fixed error when resetting apps that don't have settings saved locally
 - apps that might not have the Installed Date available are now displayed
+
+#### Technical
+
 - added Microsoft.VCLibs.140.00.UWPDesktop as a dependency because it might fix some startup crashes
-- added warning for when a startup app that's an antivirus can't be disabled
-- other stability improvements
-    
+
 <br>
 
 > ### **v1.1.32.0** • Jun 17, 2023
 
+#### New features, changes and improvements
 
 - added search by family name for store apps
 - removed Create Restore Point button as the feature was not working reliably
 - updated, replaced and removed some unused or legacy packages
+
+#### Bug fixes
+
 - tools like Windows Repair, Battery Report, System Restore, should now work no matter what language is set in the OS
 - fixed hibernation file size percent input format errors
 - fixed appxmanifest root error for startup apps
 - fixed Drive Optimization by replacing powershell commands with TaskScheduler library
 - fixed Search context menu option (apps, services) for some default browsers not working
 - fixed not launching the app as admin if the user was not an administrator (this was causing a lot of access denied errors)
-- other stability improvements
-    
+
+#### Technical
+
+- updated, replaced and removed some unused or legacy packages
+
+
 <br>
 
 > ### **v1.1.16.0** • May 23, 2023
 
-
+#### New features, changes and improvements
 - rephrased all descriptions to be more clear for both Boost and Health pages
 - added recommendations and details as tooltips over the toggles so you know all the benefits and downsides of those settings
 - added Classic context menu tweak for Windows 11 under Tweaks > Desktop
@@ -703,9 +761,12 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - improved About section under Settings
 - improved Autoinstall suggestions by covering more cases (apps should no longer reinstall after Windows updates)
 - trying to safely uninstall Edge no longer works so the option is now disabled
+
+#### Bug fixes
+
 - fixed VBS not disabling
 - other stability improvements
 
   <br>
  
-> ### **v1.0.46.0** (release) • Apr 18, 2023
+> ### **v1.0.46.0** (big-bang) • Apr 18, 2023
