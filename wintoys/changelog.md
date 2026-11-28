@@ -1,6 +1,6 @@
 # Wintoys changelog
 
-> ### **3.0.250.0** • Nov 28, 2026 (in certification)
+> ### **3.0.250.0** • Nov 28, 2026
 
 #### New features, changes and improvements
 
@@ -366,6 +366,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 
 #### Bug fixes
+
 - gracefully handled access denied error
 - fixed _1 is not a supported codepage_ error when trying to run DISM
 - fixed crashes when resizing on some scalings
@@ -383,6 +384,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - potential fix for not terminating Dropbox promotion app
 
 #### Technical
+
   - upgraded to .NET 9
   - upgraded to Windows App SDK 1.7
   - updated libraries
@@ -478,6 +480,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - Alt + Tab might make the app freeze; this is a known WinUI 3 bug that has not yet been fixed by Microsoft, you can find more details about the issue [here](https://github.com/microsoft/microsoft-ui-xaml/issues/10213)
 
 #### Technical
+
 - removed Powershell SDK dependency and reduced app size from 65 to 48 MB
 - updated packages
 
@@ -563,6 +566,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - handled exception when counting system restore points
 
 #### Technical
+
 - upgraded to .NET 8
 - updated WinAppSdk to 1.5.2
 - removed Mapster
@@ -749,6 +753,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 > ### **v1.1.16.0** • May 23, 2023
 
 #### New features, changes and improvements
+
 - rephrased all descriptions to be more clear for both Boost and Health pages
 - added recommendations and details as tooltips over the toggles so you know all the benefits and downsides of those settings
 - added Classic context menu tweak for Windows 11 under Tweaks > Desktop
