@@ -1,5 +1,13 @@
 # Wintoys changelog
 
+> ### **3.0.258.0** • Nov 30, 2026 (in certification)
+
+#### Bug fixes and stabilization
+
+- fix for an issue where the application won't navigate to the main page after being opened with the window in the maximized state, leaving the window with a blank page
+- fix for an issue where virtual volumes like those mounted by Google Drive would be displayed on the home page when hovering over the storage specifications
+- handled an exception where an application uninstaller executable might not launch because the executable would be flagged as malware
+
 > ### **3.0.250.0** • Nov 28, 2026
 
 #### New features, changes and improvements
@@ -17,7 +25,7 @@
 - the system drive is no longer loaded based on the letter but based on the system directory
 - changed severity of infobars for the storage cleaner and for file explorer history dialog from _Informational_ to _Warning_
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fix for an issue where the VBS option state would not be correctly displayed if only Memory Integrity would be enabled
 - fix for an issue where changing the VBS option would display the message _"This setting is managed by your administrator"_ in Windows Security even when no policies are used to configure the setting
@@ -53,7 +61,7 @@
 
 > ### **3.0.15.0** • Nov 16, 2026
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - potential fix for an issue where a policy sync would not work the first ~10 minutes after boot on some systems
 - fix for an issue where dates on the home page (video card driver date, Windows installation date, etc.) could not be correctly displayed for the Hijri calendar
@@ -150,7 +158,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - changed the icons for Camera on/off indicator option and Camera on the lock screen option to a web cam
 - changed the UI separator/devider color
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fix for an issue where the _Restore_ button would be enabled because it would check options that are not available on that system
 - potential fix for an issue that would prevent launching other utilities like `bcdedit` or `powercfg`
@@ -203,7 +211,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 - availability to download the MSIX application package via `winget download` command; (requires an organization account)
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fix for a crash due to Windows Event Log service access being restricted - a descriptive error message will now appear instead
 - fix for an issue where loading apps, services or startup entries would remain in an infinite loading loop if any error occurred during the load operation
@@ -256,7 +264,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - added a warning for when `IntegratedServicesRegionPolicySet.json` file is corrupt on some devices due to manual changes or debloater changes
 - included _Microsoft Compatibility Appraiser Exp_ scheduled task when disabling telemetry
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fix for an issue where newly added system settings via updates won't be restored to their initial values accordingly
 - fix for an issue where modifiying a setting in Windows that would require a restart, then restarting without opening the application, would display the _Action required_ button when opening the app after the restart, even though the setting was already in effect because of the restart
@@ -303,7 +311,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 - added app execution alias, now the app can be launched from the command line (the execution alias is also used to create the app shortcut on desktop), all you need to do is open the Terminal, or the old command prompt, type `wintoys` and press enter
 
-#### Bug fixes
+#### Bug fixes and stabilization
   
 - fixed an issue where apps won't load due to old MSI installers adding unhandled value types in the registry
 - fixed an issue that would cause an exception when the device setup region is missing from the registry
@@ -365,7 +373,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - added a debounce to all input fields for better validation performance and a better user experience
 
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - gracefully handled access denied error
 - fixed _1 is not a supported codepage_ error when trying to run DISM
@@ -399,7 +407,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 - updated translations
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fixed an issue where Alt + Tab might make the app freeze
 - fixed an unhandled exception when the store context might not be available on the device
@@ -458,7 +466,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - the _Ultimate performance power plan_ option will now be disabled on unsupported devices
 - removed _Watermark_ option under Tweaks > Desktop due to Microsoft making it impossible to safely remove it in recent versions of Insider Preview
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fixed an issue where the window size was going out of bounds of the screen on smaller resolutions
 - fixed a library issue when loading scheduled tasks (noisy scheduled tasks that require a password to be disabled will be ignored due to security reason)
@@ -488,7 +496,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 > ### **v1.3.15.0** • Apr 29, 2024
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fixed an issue when stopping SYSTEM account owned scheduled tasks (SYSTEM tasks are now skipped)
 - fixed an issue when loading corrupted scheduled tasks
@@ -516,7 +524,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - added startup entrance animation for the Home page
 - updated some translations and added a missing one
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fixed services not updating correctly after internal or external changes
 - fixed not being able to delete a manually added startup app
@@ -548,7 +556,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - when an app or a service is changing, now the context menu will not be displayed since the options are disabled
 - changed the service context menu so that when it can't be stopped, the start mode is disabled
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fixed an issue where closing the app would throw an exception (the most occuring exception)
 - handled startup crash when certain date information was unavailable on Umm Al-Qura calendars
@@ -575,7 +583,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 > ### **v1.2.35.0** • Dec 2, 2023
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fixed regression of Health page crashing on some systems with exotic date time formats
 - fixed dialogs border color when changing OS theme
@@ -596,7 +604,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - updated privacy policy and copyright range
 - updated some translations
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - handled error for volume licenses
 - fixed registry GetNumber method when passing an invalid number as string
@@ -648,7 +656,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
  - replaced performance counters for network traffic speed
  - replaced performance counters with PerfLib to query the GPU usage
 
-#### Bug fixes
+#### Bug fixes and stabilization
  
 - fixed an issue where turning off _Lockscreen fun facts, tips and tricks_ would disable the wallpapers slideshow
 - fixed an issue where remaining orphan apps registry keys would not be removed when trying to uninstall them
@@ -666,7 +674,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 > ### **v1.1.65.0** • Jul 23, 2023
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fixed Health page crashing on some systems with "exotic" date time formats
   
@@ -679,7 +687,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - improved spacing across the app
 - clicking Properties on a startup app will now open the Properties dialog much faster
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - handled WMI unavailability (a reason for some of the startup crashes)
 - fixed benchmark not loading all scores
@@ -697,7 +705,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
     - fixed not enabling Scan and Repair buttons in some cases where internet was reported as disconnected
 - improved hibernation percent file size format validations
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fixed enabling defragmentation when task folder does not exist
 - replaced powercfg with win32 apis to avoid issues for different languages
@@ -712,7 +720,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 
 - added warning for when a startup app that's an antivirus can't be disabled
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fixed app no longer being displayed when reopened after closing it while minimized
 - fixed tools like Windows Repair not working due to the OS encoding not being found
@@ -734,7 +742,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - removed Create Restore Point button as the feature was not working reliably
 - updated, replaced and removed some unused or legacy packages
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - tools like Windows Repair, Battery Report, System Restore, should now work no matter what language is set in the OS
 - fixed hibernation file size percent input format errors
@@ -767,7 +775,7 @@ Since this is a special update, I wrote [a blog post](blogs/wintoys-3.0.md) abou
 - improved Autoinstall suggestions by covering more cases (apps should no longer reinstall after Windows updates)
 - trying to safely uninstall Edge no longer works so the option is now disabled
 
-#### Bug fixes
+#### Bug fixes and stabilization
 
 - fixed VBS not disabling
 - other stability improvements
