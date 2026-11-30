@@ -1,6 +1,6 @@
 # Wintoys changelog
 
-> ### **3.0.258.0** • Nov 30, 2026 (in certification)
+> ### **3.0.258.0** • Nov 30, 2026
 
 #### Bug fixes and stabilization
 
