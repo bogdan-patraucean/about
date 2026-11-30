@@ -8,6 +8,9 @@
 - fix for an issue where virtual volumes like those mounted by Google Drive would be displayed on the home page when hovering over the storage specifications
 - handled an exception where an application uninstaller executable might not launch because the executable would be flagged as malware
 
+<br>
+
+
 > ### **3.0.250.0** • Nov 28, 2026
 
 #### New features, changes and improvements
